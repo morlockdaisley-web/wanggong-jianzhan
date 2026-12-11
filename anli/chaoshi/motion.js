@@ -19,6 +19,14 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
 
+  // 页脚附近限制纵向回弹，页首保留浏览器的下拉手势。
+  var footer = document.querySelector('footer.ft');
+  if (footer) {
+    new IntersectionObserver(function (entries) {
+      root.classList.toggle('cj-footer-visible', entries[0].isIntersecting);
+    }, { rootMargin: '0px 0px 120px' }).observe(footer);
+  }
+
   // 2. 数字滚动：.facts b、.perk b、.st-meta 里的数字从 0 滚到目标值
   function countUp(el) {
     var node = el.firstChild; if (!node || node.nodeType !== 3) return;
