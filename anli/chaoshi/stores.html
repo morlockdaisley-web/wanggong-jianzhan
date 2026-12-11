@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>找门店｜晨集超市（演示）</title>
+<meta name="description" content="晨集超市 26 家门店的地址、营业时间和到店路线，按离你远近排序。演示网站，企业与数据均为虚构。">
+<link rel="stylesheet" href="design.css">
+<link rel="icon" href="data:,">
+</head>
+<body class="has-tabbar" data-page="stores">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+
+
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-poster" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h4.5"/></g></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></g></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3 3.4V16h-7"/><circle cx="7" cy="17.6" r="1.9" fill="#fff"/><circle cx="17.3" cy="17.6" r="1.9" fill="#fff"/></g></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5V20h15v-9.5M3 4h18l-1.3 5a2.6 2.6 0 0 1-5 .2 2.6 2.6 0 0 1-5.4 0 2.6 2.6 0 0 1-5-.2z"/><path d="M9.5 20v-5.5h5V20"/></g></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></g></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8.5 5.5-14 15-14 0 9.5-5.5 15-14.5 14.5"/><path d="M5 19l7.5-7.5"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.6-3 7.8-7 9.5-4-1.7-7-4.9-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></g></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.2L5.2 17.6A2.2 2.2 0 0 0 7.1 21h9.8a2.2 2.2 0 0 0 1.9-3.4L14 9.2V3"/><path d="M7.6 15h8.8"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.6 1.6 0 0 1 0 2.3l-6.9 6.9a1.6 1.6 0 0 1-2.3 0z"/><circle cx="8" cy="8" r="1.6"/></g></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h1M4 12h1M4 17.5h1M9 6.5h11M9 12h11M9 17.5h7"/></g></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5h18l-1.8 9.2a2 2 0 0 1-2 1.6H6.8a2 2 0 0 1-2-1.6z"/><path d="M8 9.5l3-5.5M16 9.5l-3-5.5M9.5 13.5v3M14.5 13.5v3"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-3.8 3.9-5.8 7.5-5.8s6.5 2 7.5 5.8"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1.8"/><path d="M3.5 13h17M12 9v11.5M12 9c-1.6-3.6-6.2-4.4-6.2-1.7C5.8 9 9.4 9 12 9zm0 0c1.6-3.6 6.2-4.4 6.2-1.7C18.2 9 14.6 9 12 9z"/></g></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3.5 11L20 4l-7 16.5-2-7.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.4"/><path d="M15.5 5.8V5.5A1.5 1.5 0 0 0 14 4H5.5A1.5 1.5 0 0 0 4 5.5V14a1.5 1.5 0 0 0 1.5 1.5h.3"/></g></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M6.5 7l.8 11.6A1.5 1.5 0 0 0 8.8 20h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7M10 11v5M14 11v5"/></g></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></g></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></g></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5V18a2 2 0 0 0 2 2H6.5A2.5 2.5 0 0 1 4 17.5V5.5"/><path d="M16.5 9h3v9a2 2 0 0 1-4 0M8 9h5M8 13h5M8 16.5h3"/></g></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10.5l3-3 3.5 1 2.5-2 4 1 3 2.5 3 0"/><path d="M5.5 7.5l-3 6 4 3.5M18.5 9l2.5 5-4.5 3.5M9 13.5l2 2M11.5 12l2.5 2.5M7 17l2 1.8a1.5 1.5 0 0 0 2-2.2M14 14.5l1.8 1.8a1.4 1.4 0 0 1-2 2"/></g></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4.5M7.5 9L12 4.5 16.5 9M4.5 15.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3.5"/></g></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H11"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></g></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></g></symbol>
+
+
+  <symbol id="logo-mark" viewBox="0 0 40 40">
+    <rect width="40" height="40" rx="11" fill="#07215F"/>
+    <path d="M8.5 24.5a11.5 11.5 0 0 1 23 0z" fill="#FFC81E"/>
+    <path d="M6 24.5h28" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M12 30h16" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+    <path d="M20 5.5v3M10.2 9.6l2 2.2M29.8 9.6l-2 2.2" stroke="#FFC81E" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+
+<div class="demo-bar"><div class="wrap"><div class="lk"><a href="../"><svg><use href="#i-left"/></svg>案例总览</a><a href="../../">建站首页</a><a class="d" href="admin.html">内容后台演示</a></div><span>演示案例，企业与数据均为虚构</span></div></div>
+
+
+<header class="bar">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="index.html"><svg><use href="#logo-mark"/></svg><b>晨集超市</b></a>
+      <button class="store-pill" aria-label="切换门店"><i></i><span class="nm">滨河店</span><span class="hrs">营业至 22:00</span><svg><use href="#i-down"/></svg></button>
+      <div class="bar-search"><svg><use href="#i-search"/></svg>搜门店、特惠商品、岗位<b><svg><use href="#i-search"/></svg></b></div>
+      <div class="bar-act">
+        <a class="bar-ico d" href="deals.html#list" aria-label="购物清单"><svg><use href="#i-basket"/></svg><span>购物清单</span><i>3</i></a>
+        <a class="bar-ico d" href="member.html" aria-label="会员"><svg><use href="#i-card"/></svg><span>会员</span></a>
+        <button class="menu-btn" aria-label="菜单"><svg><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="quick" aria-label="快捷入口">
+  <a class="q-sun" data-q="arrivals" href="fresh.html#arrivals"><svg><use href="#i-sun"/></svg>今晨到店</a>
+  <a class="q-hot" data-q="deals" href="deals.html"><svg><use href="#i-tag"/></svg>本周特惠</a>
+  <a class="on" data-q="stores" href="stores.html"><svg><use href="#i-pin"/></svg>找门店</a>
+  <a data-q="fresh" href="fresh.html"><svg><use href="#i-leaf"/></svg>品质生鲜</a>
+  <a data-q="member" href="member.html"><svg><use href="#i-card"/></svg>会员日</a>
+  <a data-q="delivery" href="delivery.html"><svg><use href="#i-truck"/></svg>到家配送</a>
+  <a data-q="partners" href="partners.html"><svg><use href="#i-handshake"/></svg>招商合作</a>
+  <a data-q="jobs" href="jobs.html"><svg><use href="#i-briefcase"/></svg>人才招聘</a>
+  <a data-q="about" href="about.html"><svg><use href="#i-store"/></svg>关于晨集</a>
+</nav>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="panel">
+      <div class="tx">
+        <nav class="crumb"><a href="index.html">首页</a><span>/</span><span>找门店</span></nav>
+        <h1>找门店</h1>
+        <p><span class="nb">26 家门店覆盖岫汀 5 个区，</span><span class="nb">多数社区步行 10 分钟可到。</span></p>
+        <div class="search"><div class="in"><svg><use href="#i-search"/></svg>输入小区、街道或门店名</div><a class="btn btn-yellow" href="#"><svg><use href="#i-locate"/></svg>定位</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="sec tight">
+  <div class="wrap">
+    <div class="filters">
+      <div class="tabs"><a class="tab on" href="#">全部 <em>26</em></a><a class="tab" href="#">老城区 <em>7</em></a><a class="tab" href="#">城东区 <em>6</em></a><a class="tab" href="#">滨河新区 <em>5</em></a><a class="tab" href="#">高新区 <em>4</em></a><a class="tab" href="#">汀南区 <em>4</em></a></div>
+      <div class="filter-row"><div class="chips"><button class="chip-f">营业中</button><button class="chip-f">24 小时</button><button class="chip-f">现烤面包</button><button class="chip-f">活鱼现杀</button><button class="chip-f">熟食档口</button></div><span class="count">找到 <b>26</b> 家，按离你远近排</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band flush">
+  <div class="wrap">
+    <div class="store-grid full">
+      <div class="map"><svg viewBox="0 0 600 420" role="img" aria-label="岫汀市门店分布示意图（虚构）" style="font-family:var(--font)">
+  <rect width="600" height="420" fill="#EBF0F7"/>
+  <g fill="#DDE5F0"><rect x="40" y="40" width="150" height="90" rx="10"/><rect x="215" y="34" width="120" height="70" rx="10"/><rect x="360" y="40" width="200" height="56" rx="10"/>
+    <rect x="40" y="160" width="120" height="120" rx="10"/><rect x="420" y="250" width="140" height="70" rx="10"/><rect x="200" y="300" width="100" height="90" rx="10"/></g>
+  <g fill="#CFE8CF"><path d="M436 120c30-14 70-8 92 12 10 24-6 44-34 48-36 4-70-10-74-30-2-14 4-24 16-30z"/><ellipse cx="120" cy="380" rx="70" ry="32"/><ellipse cx="280" cy="150" rx="26" ry="18"/></g>
+  <path d="M-10 70C90 90 150 160 230 210s170 40 250 90 110 110 150 140" fill="none" stroke="#B5DCE6" stroke-width="30" stroke-linecap="round"/>
+  <path d="M-10 70C90 90 150 160 230 210s170 40 250 90 110 110 150 140" fill="none" stroke="#CDE9EF" stroke-width="18" stroke-linecap="round"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M0 190H600M300 0V420M0 300C160 280 300 300 600 250M120 0C140 120 160 260 150 420" stroke-width="9"/>
+    <path d="M0 120H600M450 0V420M0 370H600M210 0V420M520 0C500 140 520 280 560 420" stroke-width="5" opacity=".9"/></g>
+  <g fill="#8491A7" font-size="13" font-weight="700" letter-spacing="2"><text x="58" y="108">老城区</text><text x="388" y="76">高新区</text><text x="452" y="296">滨河新区</text><text x="214" y="378">汀南区</text><text x="474" y="228">城东区</text></g>
+  <text x="236" y="236" fill="#6FAFBE" font-size="12" font-weight="700" letter-spacing="6" transform="rotate(28 236 236)">汀河</text>
+  <circle cx="420" cy="210" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="360" cy="150" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="236" cy="176" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="196" cy="252" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="270" cy="120" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="452" cy="160" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="470" cy="352" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="498" cy="262" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="168" cy="318" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="330" cy="92" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="420" cy="100" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="206" cy="120" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="520" cy="214" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="150" cy="150" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="110" cy="236" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="560" cy="290" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="88" cy="330" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="556" cy="150" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/><circle cx="128" cy="92" r="4.4" fill="#0B5CE6" opacity=".45" stroke="#fff" stroke-width="1.6"/>
+  <g transform="translate(330 268)"><circle r="17" fill="#E5362B" opacity=".14"/><circle r="7" fill="#E5362B" stroke="#fff" stroke-width="3"/></g>
+  <text x="298" y="297" fill="#C22A21" font-size="11.5" font-weight="700">我的位置</text>
+  <circle cx="372" cy="238" r="28" fill="#FFC81E" opacity=".28"/><circle cx="372" cy="238" r="17" fill="#FFC81E" opacity=".4"/><g transform="translate(372 238)"><ellipse cx="0" cy="2" rx="7" ry="2.6" fill="#000" opacity=".18"/><path d="M0 0c-2.2-3.6-13.5-11.6-13.5-21.6a13.5 13.5 0 0 1 27 0C13.5-11.6 2.2-3.6 0 0z" fill="#FFC81E" stroke="#fff" stroke-width="2.4"/><text x="0" y="-16.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#07215F" style="font-family:var(--num)">1</text></g><g transform="translate(318 196)"><ellipse cx="0" cy="2" rx="7" ry="2.6" fill="#000" opacity=".18"/><path d="M0 0c-2.2-3.6-13.5-11.6-13.5-21.6a13.5 13.5 0 0 1 27 0C13.5-11.6 2.2-3.6 0 0z" fill="#0B5CE6" stroke="#fff" stroke-width="2.4"/><text x="0" y="-16.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff" style="font-family:var(--num)">2</text></g><g transform="translate(262 238)"><ellipse cx="0" cy="2" rx="7" ry="2.6" fill="#000" opacity=".18"/><path d="M0 0c-2.2-3.6-13.5-11.6-13.5-21.6a13.5 13.5 0 0 1 27 0C13.5-11.6 2.2-3.6 0 0z" fill="#0B5CE6" stroke="#fff" stroke-width="2.4"/><text x="0" y="-16.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff" style="font-family:var(--num)">3</text></g><g transform="translate(402 300)"><ellipse cx="0" cy="2" rx="7" ry="2.6" fill="#000" opacity=".18"/><path d="M0 0c-2.2-3.6-13.5-11.6-13.5-21.6a13.5 13.5 0 0 1 27 0C13.5-11.6 2.2-3.6 0 0z" fill="#0B5CE6" stroke="#fff" stroke-width="2.4"/><text x="0" y="-16.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff" style="font-family:var(--num)">4</text></g><g transform="translate(300 344)"><ellipse cx="0" cy="2" rx="7" ry="2.6" fill="#000" opacity=".18"/><path d="M0 0c-2.2-3.6-13.5-11.6-13.5-21.6a13.5 13.5 0 0 1 27 0C13.5-11.6 2.2-3.6 0 0z" fill="#0B5CE6" stroke="#fff" stroke-width="2.4"/><text x="0" y="-16.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff" style="font-family:var(--num)">5</text></g><g transform="translate(236 286)"><ellipse cx="0" cy="2" rx="7" ry="2.6" fill="#000" opacity=".18"/><path d="M0 0c-2.2-3.6-13.5-11.6-13.5-21.6a13.5 13.5 0 0 1 27 0C13.5-11.6 2.2-3.6 0 0z" fill="#0B5CE6" stroke="#fff" stroke-width="2.4"/><text x="0" y="-16.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff" style="font-family:var(--num)">6</text></g><g transform="translate(512 108)"><ellipse cx="0" cy="2" rx="7" ry="2.6" fill="#000" opacity=".18"/><path d="M0 0c-2.2-3.6-13.5-11.6-13.5-21.6a13.5 13.5 0 0 1 27 0C13.5-11.6 2.2-3.6 0 0z" fill="#FFFFFF" stroke="#0B5CE6" stroke-width="2.4"/><text x="0" y="-16.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0B5CE6" style="font-family:var(--num)">新</text></g>
+</svg>
+        <div class="map-legend"><span><i></i>营业中</span><span><i class="y"></i>即将开业</span><span><i class="r"></i>离你最近</span></div>
+      </div>
+      <div class="st-list">
+        <article class="st-main">
+          <div class="st-photo" style="background-image:url(img/mendian-lan.webp)"><span class="near">离你最近</span></div>
+          <div class="st-body">
+            <div class="st-row1"><h3>滨河店</h3><span class="open"><i></i>营业中</span></div>
+            <p class="st-addr">滨河新区滨河大道 188 号，汀河公园东门旁</p>
+            <div class="st-meta">
+              <div><b>1.2<small>公里</small></b>步行约 15 分钟</div>
+              <div><b>07:00-22:00</b>今日营业时间</div>
+            </div>
+            <div class="st-tags"><span>生鲜</span><span>现烤面包</span><span>熟食档口</span><span>活鱼现杀</span><span>到家配送</span></div>
+            <div class="st-act"><a class="btn btn-blue" href="#"><svg><use href="#i-nav"/></svg>到店路线</a><a class="btn btn-line" href="#">门店详情</a></div>
+          </div>
+        </article>
+        <button class="st-item"><span class="no">2</span><h3>河西店<span class="st">营业至 22:00</span></h3><span class="km">1.7<small>公里</small></span><p>滨河新区河西路 18 号</p><div class="tg"><span>生鲜</span><span>现烤面包</span><span>到家配送</span></div></button>
+        <button class="st-item"><span class="no">3</span><h3>钟楼店<span class="st">营业至 22:00</span></h3><span class="km">1.7<small>公里</small></span><p>老城区钟楼广场西侧</p><div class="tg"><span>生鲜</span><span>现烤面包</span><span>到家配送</span></div></button>
+        <button class="st-item"><span class="no">4</span><h3>汀洲路店<span class="st">营业至 22:30</span></h3><span class="km">1.8<small>公里</small></span><p>滨河新区汀洲路 8 号，晨集总部楼下</p><div class="tg"><span>生鲜</span><span>现烤面包</span><span>熟食档口</span><span>活鱼现杀</span></div></button>
+        <button class="st-item"><span class="no">5</span><h3>汀南店<span class="st">营业至 22:00</span></h3><span class="km">1.9<small>公里</small></span><p>汀南区汀南大道 77 号</p><div class="tg"><span>生鲜</span><span>现烤面包</span><span>到家配送</span></div></button>
+        <button class="st-item"><span class="no">6</span><h3>莲花店<span class="st">营业至 22:00</span></h3><span class="km">2.2<small>公里</small></span><p>汀南区莲花街 58 号</p><div class="tg"><span>生鲜</span><span>熟食档口</span><span>到家配送</span></div></button>
+        <button class="st-item"><span class="no">7</span><h3>体育场店<span class="st">营业至 22:00</span></h3><span class="km">2.5<small>公里</small></span><p>城东区体育场北路 6 号</p><div class="tg"><span>生鲜</span><span>熟食档口</span><span>到家配送</span></div></button>
+        <button class="st-item"><span class="no">8</span><h3>大学城店<span class="st">营业至 23:00</span></h3><span class="km">2.8<small>公里</small></span><p>城东区大学城商业街 A12</p><div class="tg"><span>生鲜</span><span>熟食档口</span><span>到家配送</span></div></button>
+        <button class="st-item"><span class="no">9</span><h3>人民路店<span class="st">营业至 22:00</span></h3><span class="km">3.1<small>公里</small></span><p>老城区人民路 56 号</p><div class="tg"><span>生鲜</span><span>熟食档口</span><span>到家配送</span></div></button>
+        <a class="btn btn-line more-btn" href="#" style="margin-top:4px">再看 17 家</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec last">
+  <div class="wrap">
+    <div class="nexts">
+      <a class="next" href="delivery.html" style="--c:#E3EEFF"><b>到家配送</b><span>满 39 元免运费，最快 1 小时送到</span><i><svg><use href="#i-right"/></svg></i></a>
+      <a class="next" href="deals.html" style="--c:#FFF1BF"><b>本周特惠</b><span>冬日暖锅节，22 款商品低至 7 折</span><i><svg><use href="#i-right"/></svg></i></a>
+      <a class="next" href="partners.html" style="--c:#E3EEFF"><b>招商合作</b><span>供应商入驻、商铺招租、团购</span><i><svg><use href="#i-right"/></svg></i></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <a class="logo" href="index.html"><svg><use href="#logo-mark"/></svg><b>晨集超市</b></a>
+        <p class="ft-say">每天清晨，<br>把新鲜送到家门口。</p>
+        <p class="ft-addr">2009 年在岫汀开出第一家社区店。<br>总部：岫汀市滨河新区汀洲路 8 号</p>
+      </div>
+      <div class="ft-cols">
+        <div><b>购物</b><a href="fresh.html#arrivals">今晨到店</a><a href="deals.html">本周特惠</a><a href="stores.html">门店分布</a></div>
+        <div><b>服务</b><a href="member.html">会员</a><a href="delivery.html">到家配送</a><a href="fresh.html#qc">快检公示</a></div>
+        <div><b>合作</b><a href="partners.html">招商合作</a><a href="jobs.html">人才招聘</a><a href="partners.html#form">团购合作</a></div>
+        <div><b>关于</b><a href="about.html">企业介绍</a><a href="news.html">新闻</a><a href="about.html#feedback">意见建议</a></div>
+      </div>
+    </div>
+    <div class="ft-bot"><span>© 2026 晨集超市（演示）</span><span>演示网站，企业、门店与数据均为虚构　<a href="admin.html">内容后台演示</a></span></div>
+  </div>
+</footer>
+
+<nav class="tabbar">
+  <a data-t="index" href="index.html"><svg><use href="#i-home"/></svg>首页</a>
+  <a data-t="deals" href="deals.html"><svg><use href="#i-tag"/></svg>特惠</a>
+  <a class="on" data-t="stores" href="stores.html"><svg><use href="#i-pin"/></svg>门店</a>
+  <a data-t="list" href="deals.html#list"><svg><use href="#i-basket"/></svg>清单<span class="dot">3</span></a>
+  <a data-t="member" href="member.html"><svg><use href="#i-card"/></svg>会员</a>
+</nav>
+
+
+<script src="data.js"></script>
+<script src="shared.js"></script>
+<script src="front.js"></script>
+<script src="pages.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>
