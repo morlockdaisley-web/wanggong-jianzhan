@@ -2,6 +2,7 @@
   var root = document.documentElement;
   root.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desktop = window.matchMedia('(min-width:1100px)');
 
   // 1. 滚动进入：给区块里的主要元素加 .rv，进入视口后加 .in（同一区块内依次出现）
   var groups = document.querySelectorAll('.sec .wrap, .band .wrap, .member .wrap, .ft .wrap');
@@ -19,20 +20,12 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
 
-  // 页脚附近限制纵向回弹，页首保留浏览器的下拉手势。
-  var footer = document.querySelector('footer.ft');
-  if (footer) {
-    new IntersectionObserver(function (entries) {
-      root.classList.toggle('cj-footer-visible', entries[0].isIntersecting);
-    }, { rootMargin: '0px 0px 120px' }).observe(footer);
-  }
-
   // 2. 数字滚动：.facts b、.perk b、.st-meta 里的数字从 0 滚到目标值
   function countUp(el) {
     var node = el.firstChild; if (!node || node.nodeType !== 3) return;
     var txt = node.nodeValue, m = txt.match(/^[\d.,]+$/); if (!m) return;
     var target = parseFloat(txt.replace(/,/g, '')), dec = (txt.split('.')[1] || '').length, t0 = null;
-    if (reduce) return;
+    if (reduce || !desktop.matches) return;
     function step(t) {
       if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 900), v = target * (1 - Math.pow(1 - k, 3));
       node.nodeValue = dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
@@ -45,14 +38,36 @@
   }, { threshold: 0.6 });
   document.querySelectorAll('.facts b, .perk b, .mcard .pts b').forEach(function (el) { io2.observe(el); });
 
-  // 3. 吸顶导航：滚过首屏一半后从上方滑入
-  var top = document.querySelector('.bar .top');
+  // 手机用原顶栏自然吸顶。电脑滚过首屏一半后显示紧凑导航。
+  var top = document.querySelector('header.bar .top');
   if (top) {
-    var stick = document.createElement('div'); stick.className = 'stick';
-    var wrap = document.createElement('div'); wrap.className = 'wrap'; wrap.appendChild(top.cloneNode(true)); stick.appendChild(wrap);
-    document.body.appendChild(stick);
     var hero = document.querySelector('.hero, .page-hero');
-    window.addEventListener('scroll', function () { stick.classList.toggle('on', window.scrollY > (hero ? hero.offsetTop + hero.offsetHeight * 0.5 : 120)); }, { passive: true });
+    var stick;
+    function updateDesktopHeader() {
+      var shown = window.scrollY > (hero ? hero.offsetTop + hero.offsetHeight * 0.5 : 120);
+      stick.classList.toggle('on', shown);
+      stick.inert = !shown;
+    }
+    function matchHeader() {
+      if (desktop.matches) {
+        if (stick) return;
+        stick = document.createElement('div');
+        stick.className = 'stick';
+        var wrap = document.createElement('div');
+        wrap.className = 'wrap';
+        wrap.appendChild(top.cloneNode(true));
+        stick.appendChild(wrap);
+        document.body.appendChild(stick);
+        updateDesktopHeader();
+        window.addEventListener('scroll', updateDesktopHeader, { passive: true });
+      } else if (stick) {
+        window.removeEventListener('scroll', updateDesktopHeader);
+        stick.remove();
+        stick = null;
+      }
+    }
+    desktop.addEventListener('change', matchHeader);
+    matchHeader();
   }
 
   // 3b. 内页：快捷入口里的当前项滚到看得见的位置
@@ -60,23 +75,42 @@
   if (qon) quick.scrollLeft = qon.offsetLeft - (quick.clientWidth - qon.offsetWidth) / 2;
 
   // 4. 视差：首屏的太阳随滚动继续升起；基地照片慢移；火锅图轻微上浮
-  if (!reduce) {
+  if (!reduce && desktop.matches) {
     var farm = document.querySelector('.farm-img'), pot = document.querySelector('.flyer-pot'), sun = document.querySelector('.sun');
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return; ticking = true;
-      requestAnimationFrame(function () {
-        var y = window.scrollY, vh = window.innerHeight;
-        if (sun && y < 900) sun.style.transform = 'translateY(' + (-y * 0.12).toFixed(1) + 'px)';
-        if (farm) { var r = farm.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) farm.style.backgroundPositionY = (50 + (r.top / vh) * 14) + '%'; }
-        if (pot) { var p = pot.getBoundingClientRect(); if (p.bottom > 0 && p.top < vh) pot.style.transform = 'translateY(' + ((p.top - vh / 2) * -0.06).toFixed(1) + 'px) rotate(' + ((p.top - vh / 2) * 0.006).toFixed(2) + 'deg)'; }
-        ticking = false;
+    var visible = new Set(), frame = 0;
+    function paintParallax() {
+      frame = 0;
+      if (!desktop.matches) return;
+      var y = window.scrollY, vh = window.innerHeight;
+      if (visible.has(sun) && y < 900) sun.style.transform = 'translateY(' + (-y * 0.12).toFixed(1) + 'px)';
+      if (visible.has(farm)) farm.style.backgroundPositionY = (50 + farm.getBoundingClientRect().top / vh * 14) + '%';
+      if (visible.has(pot)) {
+        var offset = pot.getBoundingClientRect().top - vh / 2;
+        pot.style.transform = 'translateY(' + (offset * -0.06).toFixed(1) + 'px) rotate(' + (offset * 0.006).toFixed(2) + 'deg)';
+      }
+    }
+    function scheduleParallax() { if (!frame) frame = requestAnimationFrame(paintParallax); }
+    if (sun || farm || pot) {
+      var photos = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) visible.add(e.target);
+          else visible.delete(e.target);
+        });
+        if (visible.size) {
+          window.addEventListener('scroll', scheduleParallax, { passive: true });
+          scheduleParallax();
+        } else {
+          window.removeEventListener('scroll', scheduleParallax);
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
       });
-    }, { passive: true });
+      [sun, farm, pot].forEach(function (el) { if (el) photos.observe(el); });
+    }
 
     // 5. 会员卡：鼠标移动时立体倾斜（手机上随滚动轻微转动）
     var card = document.querySelector('.mcard');
-    if (card) {
+    if (card && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
       var box = card.parentElement;
       box.addEventListener('pointermove', function (e) {
         var r = box.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;

@@ -23,31 +23,46 @@
     const flag={member:'',time:' r',limit:' k',farm:' g'}[x.flagType]||'';
     return `<article class="pd"><div class="pd-img" style="--c:${color(x.tint)}"><img src="${asset(x.img||x.id)}" alt="${esc(x.name)}">${x.flag ? `<span class="flag${flag}">${esc(x.flag)}</span>`:''}</div><h3 class="pd-name">${esc(x.name)}</h3><p class="pd-spec">${esc(x.spec)}</p><div class="pd-ft"><span class="tag"><i>¥</i><b>${whole}<small>.${fraction}</small></b></span><span class="was">${Number(x.was).toFixed(fraction.length)}</span>${Shop.addButton(x.id)}</div></article>`;
   }
-  function deals() {
+  function renderDealContent() {
     const all=visibleDeals(), f=d.flyer, home=page==='index';
     const entries=[['','全部',all.length],...d.dealCats.map(c=>[c.id,c.name,all.filter(x=>x.cats.includes(c.id)).length])];
-    const filtered=all.filter(x=>(!state.cat||x.cats.includes(state.cat)) && (!state.member||x.flagType==='member'));
-    if (state.sort===1) filtered.sort((a,b)=>a.price-b.price);
-    if (state.sort===2) filtered.sort((a,b)=>(b.was-b.price)-(a.was-a.price));
     put(home?'.flyer .tabs':'.filters .tabs',catButtons(entries,state.cat,!home));
-    const max=home?8:state.more?Infinity:12;
-    put(home?'.flyer .rail':'.pd-grid',filtered.slice(0,max).map(product).join('')||empty('这里暂时没有特惠商品','试试其他分类或关闭会员价筛选。','tag'));
     txt('.issue b',f.issue); txt('.sticker b',f.off);
     if (home) {
       txt('.flyer-head h2',f.title); put('.flyer-head .dates',esc(CJ.period())+'<small>'+esc(f.note)+'</small>');
     } else {
       txt('.page-hero h1',f.title); txt('.page-hero .dates',CJ.period());
       put('.page-hero .tx > p',phrase([f.note+'，','共 '+all.length+' 款，','卖完为止。']));
-      txt('.filters .count b',filtered.length);
-      const more=$('.with-side .more-btn:not(.side *)');
-      more.hidden=filtered.length<=max; more.textContent='再看 '+Math.max(0,filtered.length-max)+' 款'; more.dataset.moreDeals='';
-      const toggle=$('.switch'); toggle.classList.toggle('on',state.member); toggle.setAttribute('aria-pressed',state.member);
       const dateName=v=>v.slice(5).split('-').map(Number).join(' 月 ')+' 日';
       const range=dateName(f.from)+'到'+dateName(f.to);
       put('.cols .sec-hd p',phrase([range+'，',stores().length+' 家门店同价。']));
       put('.faq',faq(d.dealRules.map((x,i)=>i?x:{...x,a:range+'，每天营业时间内有效，卖完为止。'})));
     }
-    Shop.syncCart();
+    deals();
+  }
+  function deals() {
+    const home = page === 'index';
+    const filtered = visibleDeals().filter(x => (!state.cat || x.cats.includes(state.cat)) && (!state.member || x.flagType === 'member'));
+    if (state.sort === 1) filtered.sort((a,b) => a.price - b.price);
+    if (state.sort === 2) filtered.sort((a,b) => (b.was - b.price) - (a.was - a.price));
+    for (const button of $$(home ? '.flyer [data-filter]' : '.filters [data-filter]')) {
+      const active = button.dataset.filter === state.cat;
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', active);
+    }
+    const max = home ? 8 : state.more ? Infinity : 12;
+    put(home ? '.flyer .rail' : '.pd-grid', filtered.slice(0,max).map(product).join('') || empty('这里暂时没有特惠商品','试试其他分类或关闭会员价筛选。','tag'));
+    if (!home) {
+      txt('.filters .count b', filtered.length);
+      const more = $('.with-side .more-btn:not(.side *)');
+      more.hidden = filtered.length <= max;
+      more.textContent = '再看 ' + Math.max(0, filtered.length - max) + ' 款';
+      more.dataset.moreDeals = '';
+      const toggle = $('.switch');
+      toggle.classList.toggle('on', state.member);
+      toggle.setAttribute('aria-pressed', state.member);
+    }
+    Shop.syncAddButtons();
   }
   function shifted(value, row) {
     if (!row || row.id===1) return value;
@@ -191,8 +206,9 @@
   }
   function renderPages() {
     nextLinks();
-    if (page==='index'||page==='fresh') { boards(); quality(); }
-    if (page==='index'||page==='deals') deals();
+    if (page==='index'||page==='fresh'||page==='arrivals') boards();
+    if (page==='index'||page==='fresh') quality();
+    if (page==='index'||page==='deals') renderDealContent();
     if (page==='index'||page==='stores') {
       makeSearch(page==='index'?'.band .search':'.page-hero .search','stores','输入小区、街道或门店名',state.query).dataset.locate='';
       storeList();
@@ -257,6 +273,8 @@
     if (['Enter',' '].includes(e.key) && e.target.matches('g[data-detail]')) { e.preventDefault(); Shop.detail(e.target.dataset.detail); }
   });
   document.addEventListener('chenji-store',()=>{
-    if (page==='index'||page==='fresh') { boards(); if (page==='fresh') delete $('#qc select').dataset.ready; quality(); }
+    if (page==='index'||page==='fresh'||page==='arrivals') boards();
+    if (page==='fresh') delete $('#qc select').dataset.ready;
+    if (page==='index'||page==='fresh') quality();
   });
 })();

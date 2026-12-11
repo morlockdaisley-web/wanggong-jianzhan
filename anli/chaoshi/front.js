@@ -13,32 +13,56 @@ const Shop = (() => {
   const count = items => items.reduce((n, x) => n + x.qty, 0);
   const total = items => (items.reduce((n, x) => n + Math.round(x.row.price * 100) * x.qty, 0) / 100).toFixed(2);
   const addButton = id => `<button type="button" class="add" data-add="${esc(id)}" aria-label="加入清单">${icon('plus')}</button>`;
-  function cartBody(side = false) {
-    const items = pieces();
+  function cartBody(items = pieces(), side = false) {
     if (!items.length) return empty('清单还是空的', '在特惠页点商品旁边的加号，就会记到这里。', 'basket', '<br><a class="btn btn-line btn-sm" href="deals.html">去看本周特惠</a>');
-    const rows = items.map(({row, qty}) => `<div class="li"><img src="${asset(row.img || row.id)}" alt=""><div class="nm"><b>${esc(row.name)}</b><span>${esc(row.spec)}　<b>¥${price(row.price)}</b></span></div><span class="qty"><button data-qty="${esc(row.id)}" data-change="-1" aria-label="减少">${icon('minus')}</button><b>${qty}</b><button data-qty="${esc(row.id)}" data-change="1" aria-label="增加">${icon('plus')}</button></span></div>`).join('');
+    const rows = items.map(({row, qty}) => `<div class="li" role="listitem"><img src="${asset(row.img || row.id)}" alt=""><div class="nm"><b>${esc(row.name)}</b><span>${esc(row.spec)}　<b>¥${price(row.price)}</b></span></div><span class="qty"><button type="button" data-qty="${esc(row.id)}" data-change="-1" aria-label="减少${esc(row.name)}">${icon('minus')}</button><b>${qty}</b><button type="button" data-qty="${esc(row.id)}" data-change="1" aria-label="增加${esc(row.name)}">${icon('plus')}</button></span></div>`).join('');
     const copy = `<button class="btn btn-line" data-copy-list>${icon('copy')}复制清单</button>`;
     const send = `<button class="btn btn-blue" data-checkout>${icon('truck')}提交给门店送到家</button>`;
-    return rows + `<div class="sum"><span>共 ${count(items)} 件，按特惠价估算</span><b><i>¥</i>${total(items)}</b></div><div class="sheet-act">${side ? send+copy : copy+send}</div>`;
+    return `<div class="cart-items" role="list" aria-label="已选商品">${rows}</div><div class="sum"><span>${items.length} 种商品，共 ${count(items)} 件<small>按特惠价估算</small></span><b><i>¥</i>${total(items)}</b></div><div class="sheet-act">${side ? send+copy : copy+send}</div>`;
   }
   function cartPanel() { modal('我的购物清单', `<div data-cart-body>${cartBody()}</div>`, '到店照着买，或者提交给门店送到家'); }
-  function syncCart() {
-    const items = pieces(), selected = new Set(items.map(x => x.row.id));
+  function updateCartView(view, items, side = false) {
+    const offset = view.querySelector('.cart-items')?.scrollTop || 0;
+    const active = document.activeElement;
+    const control = view.contains(active) && active.matches('[data-qty]') ? active : null;
+    const rowIndex = control ? Array.from(view.querySelectorAll('.li')).indexOf(control.closest('.li')) : -1;
+    const heading = side ? '<h3>我的购物清单</h3><p>到店照着买，或者提交给门店送到家</p>' : '';
+    view.innerHTML = heading + cartBody(items, side);
+    if (control) {
+      const buttons = Array.from(view.querySelectorAll('[data-qty]')).filter(b => b.dataset.change === control.dataset.change);
+      const next = buttons.find(b => b.dataset.qty === control.dataset.qty)
+        || buttons[Math.min(rowIndex, buttons.length - 1)] || view.querySelector('a,button');
+      next?.focus({preventScroll:true});
+    }
+    const list = view.querySelector('.cart-items');
+    if (list) list.scrollTop = offset;
+  }
+  function syncAddButtons(items = pieces()) {
+    const selected = new Set(items.map(x => x.row.id));
     for (const el of $$('[data-add]')) {
       const on = selected.has(el.dataset.add);
       el.classList.toggle('done', on); el.setAttribute('aria-pressed', String(on));
       el.setAttribute('aria-label', on ? '移出清单' : '加入清单');
       $('use', el).setAttribute('href', on ? '#i-check' : '#i-plus');
     }
-    for (const el of $$('.tabbar .dot, .bar-ico[aria-label="购物清单"] i')) { el.textContent = items.length; el.hidden = !items.length; }
+  }
+  function syncCart() {
+    const items = pieces();
+    const units = count(items);
+    syncAddButtons(items);
+    for (const el of $$('.tabbar .dot, .bar-ico[aria-label="购物清单"] i')) {
+      el.textContent = units;
+      el.title = units + ' 件商品';
+      el.hidden = !units;
+    }
     const side = $('.with-side .side');
-    if (side) side.innerHTML = '<h3>我的购物清单</h3><p>到店照着买，或者提交给门店送到家</p>' + cartBody(true);
+    if (side) updateCartView(side, items, true);
     const panel = $('[data-cart-body]');
-    if (panel) panel.innerHTML = cartBody();
+    if (panel) updateCartView(panel, items);
     let bar = $('.listbar');
     if (!bar) { bar = document.createElement('div'); bar.className = 'listbar'; document.body.append(bar); }
     bar.hidden = !items.length; document.body.classList.toggle('cj-has-list', Boolean(items.length));
-    if (items.length) bar.innerHTML = `<span class="ico">${icon('basket')}<i>${items.length}</i></span><div class="t"><b>清单里有 ${items.length} 样</b><span>合计约 ${total(items)} 元，到店结账</span></div><button class="btn btn-yellow" data-cart>看清单</button>`;
+    if (items.length) bar.innerHTML = `<span class="ico">${icon('basket')}<i>${units}</i></span><div class="t"><b>${items.length} 种商品，共 ${units} 件</b><span>合计约 ${total(items)} 元，到店结账</span></div><button class="btn btn-yellow" data-cart>看清单</button>`;
   }
   function changeItem(id, change) {
     const row = visibleDeals().find(x => x.id === id);
@@ -108,7 +132,7 @@ const Shop = (() => {
   }
   function menu() {
     const current = store();
-    const links = [['index.html','home','首页'],['fresh.html#arrivals','sun','今晨到店'],['deals.html','tag','本周特惠'],['stores.html','pin','找门店'],['fresh.html','leaf','品质生鲜'],['member.html','card','会员'],['delivery.html','truck','到家配送'],['partners.html','handshake','招商合作'],['jobs.html','briefcase','人才招聘'],['about.html','store','关于晨集'],['news.html','news','晨集近况'],['deals.html#list','basket','购物清单']];
+    const links = [['index.html','home','首页'],['arrivals.html','sun','今晨到店'],['deals.html','tag','本周特惠'],['stores.html','pin','找门店'],['fresh.html','leaf','品质生鲜'],['member.html','card','会员'],['delivery.html','truck','到家配送'],['partners.html','handshake','招商合作'],['jobs.html','briefcase','人才招聘'],['about.html','store','关于晨集'],['news.html','news','晨集近况'],['deals.html#list','basket','购物清单']];
     modal('手机菜单', `<div class="drawer-hd"><a class="logo" href="index.html"><svg><use href="#logo-mark"></use></svg><b>晨集超市</b></a>${CJ.xButton}</div>
       <div class="search"><button class="in" data-global-search>${icon('search')}搜门店、特惠商品、岗位</button></div>
       <div class="drawer-st"><div class="t"><b>${esc(current?.name || '暂无门店')}</b><span>${current ? esc(hours(current)+'，离你 '+current.km+' 公里') : ''}</span></div><button class="btn btn-line" data-pick>换一家</button></div>
@@ -214,5 +238,5 @@ const Shop = (() => {
       if (JSON.stringify(before)!==JSON.stringify(after)) refreshContent();
     }
   });
-  return {syncCart, syncStore, choose, addButton, searchBox, newsURL, detail};
+  return {syncCart, syncAddButtons, syncStore, choose, addButton, searchBox, newsURL, detail};
 })();
